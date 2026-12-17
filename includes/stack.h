@@ -10,11 +10,11 @@ class Stack{
     size_t size = 0;
 
     public:
-
+    
     void push(const T& value){
 
         list.push_front(value);
-        size ++;
+        size++;
     }
 
     void push(T&& value){
@@ -41,12 +41,12 @@ class Stack{
         return list.front();
     }
 
-    bool empty() const noexcept{
+    bool empty() const {
 
         return list.empty();
     }
 
-    size_t get_size() const noexcept{
+    size_t get_size() const {
 
         return size;
     }

@@ -13,7 +13,7 @@ class Queue{
     size_t capacity = 0;
     T* pMem = nullptr;
 
-    size_t get_index(size_t ind) const noexcept { // ключевой момент. мы двигаемся не линейно, а как бы по кругу в одном массиве,
+    size_t get_index(size_t ind) const  { // ключевой момент. мы двигаемся не линейно, а как бы по кругу в одном массиве,
                                                   // и перезаписываем элементы на места где были старые, поэтому нужна функция, которая
                                                   // будет переводить ind >= capacity в рамки нашего массива
             
@@ -25,7 +25,8 @@ class Queue{
         size_t new_capacity = capacity == 0 ? 4 : capacity * 2;
 
         T* tmp = new T[new_capacity];
-
+        
+        // i идет по элем старого массива, j - по новому
         for (size_t i = head, j = 0; i < tail; i++, j++){  //делаем сразу по феншую - новая память сразу начинается с head
             tmp[j] = std::move(pMem[get_index(i)]);
         }
@@ -44,11 +45,11 @@ class Queue{
 
     ~Queue() { delete [] pMem;}
 
-    size_t size() const noexcept { return tail - head; }
+    size_t size() const  { return tail - head; }
 
-    bool empty() const noexcept { return tail == head; }
+    bool empty() const  { return tail == head; }
 
-    bool full() const noexcept { return capacity == size();}
+    bool full() const  { return capacity == size();}
 
     T& front() {
 

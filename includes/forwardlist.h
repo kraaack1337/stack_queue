@@ -1,5 +1,5 @@
 #pragma once
-
+#include <ostream>
 #include <cstddef>
 #include <algorithm>
 
@@ -16,6 +16,93 @@ class ForwardList{
 
     Node* first = nullptr;
 
+    // отделяем список
+    Node* split(Node* head, size_t count) {
+
+        if (head == nullptr) { return nullptr; };
+
+        for (size_t i = 1; head->next != nullptr && i < count; i++){
+
+            head = head->next;
+        }
+
+        Node* tmp = head->next;
+        head->next = nullptr;
+
+        return tmp;
+    }
+    
+    // мержим 2 списка
+    std::pair<Node*, Node*> merge(Node* left, Node* right) {
+
+        if (left == nullptr) {
+
+            Node* tail = right;
+
+            while (tail != nullptr && tail->next != nullptr) {
+
+                tail = tail->next;
+            }
+
+            return {right, tail}; //если левый пустой, то начало списка будет right, а конец - конец списка right
+
+        }
+        
+        if (right == nullptr) {
+
+            Node* tail = left;
+
+            while (tail != nullptr && tail->next != nullptr) {
+                
+                tail = tail->next;
+            }
+
+            return {left, tail}; // аналогично
+        }
+
+        Node* head = nullptr;
+        
+        // определяем, с какого именно нода начинается смерженный список
+        if (right->data >= left->data) {
+
+            head = left;
+            left = left->next;
+        }
+
+        else {
+
+            head = right;
+            right = right->next;
+        }
+
+        Node* tail = head; // по началу они совпадают
+
+        while (left != nullptr && right != nullptr) { // итерируемся по спискам
+
+            if (right->data >= left->data) {
+
+                tail->next = left;
+                left = left->next;
+            }
+
+            else {
+
+                tail->next = right;
+                right = right->next;
+            }
+
+            tail = tail->next;
+        }
+
+        tail->next = (left != nullptr) ? left : right;
+
+        while (tail->next != nullptr) { // может быть такая ситуация, что новый смерженный отсортированный список готов, а tail указывает не на его конец
+            
+            tail = tail->next;
+        }
+
+        return {head, tail};
+    }
     public: 
 
     class iterator{
@@ -60,6 +147,54 @@ class ForwardList{
     };
    
 
+    void sort() {
+
+        if (first == nullptr || first->next == nullptr) {
+            return;
+        }
+
+        size_t length = 0;
+
+        for (Node* cur = first; cur != nullptr; cur = cur->next) {
+            length++;
+        }
+
+        for (size_t step = 1; step < length; step *= 2) {
+
+            Node* new_first = nullptr; // указатель на новое начало списка на каждом проходе
+            Node* prev_tail = nullptr; // указатель на хвост предыдущей смерженной стопки
+            Node* curr = first; // указатель на место где мы стоим в изначальном списке
+
+            while (curr != nullptr) {
+
+                // берем 2 соседние стопки размером step
+                Node* left = curr;
+                Node* right = split(left, step); // обрубаем левую часть, запомниаем указатель на оставшуюся
+                curr = split(right, step); // обрубаем правую часть, curr переводим на остаток
+
+                std::pair<Node*, Node*> merged = merge(left, right); // сливаем в стопку и сортируем
+
+                Node* merged_head = merged.first; 
+                Node* merged_tail = merged.second;
+
+                // кладем новую стопку в ряд
+                if (new_first == nullptr) {
+                    
+                    new_first = merged_head; // эта стопка новая в ряду
+                }
+
+                else {
+
+                    prev_tail->next = merged_head; // прикрепляем в ряд
+                }
+
+                prev_tail = merged_tail; 
+            }
+
+            first = new_first; // обновляем 
+        }
+    }
+
     void push_front(const T& value){ // вставка в начало
 
         Node* cur = new Node{value, nullptr};
@@ -68,6 +203,14 @@ class ForwardList{
         first = cur;
     }
 
+    void push_front(T&& value){
+
+        Node* cur = new Node{std::move(value), nullptr};
+
+        cur->next = first;
+        first = cur;
+    }
+    
     void pop_front(){ // удаление начального элемента
 
         if (first != nullptr){
@@ -185,5 +328,45 @@ class ForwardList{
     iterator end(){
         return iterator();
     }
-   
+    
+    friend bool operator==(const ForwardList& fl1, const ForwardList& fl2) {
+
+        Node* a = fl1.first;
+        Node* b = fl2.first;
+
+        while (a != nullptr && b != nullptr) {
+
+            if (!(a->data == b->data)) {
+
+                return false;
+            }
+
+            a = a->next;
+            b = b->next;
+        }
+
+        return a == nullptr && b == nullptr;
+    }
+
+    friend bool operator!=(const ForwardList& fl1, const ForwardList& fl2) {
+
+        return !(fl1 == fl2 );
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const ForwardList& fl) {
+        os << "[";
+
+        for (Node* cur = fl.first; cur != nullptr; cur = cur->next) {
+
+            os << cur->data;
+            
+            if (cur->next != nullptr) {
+
+                os << ", ";
+            }
+        }
+
+        os << "]";
+        return os;
+    }
 };

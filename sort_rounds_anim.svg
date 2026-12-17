@@ -1,0 +1,432 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="100%" height="100%">
+  <defs>
+    <style>
+      600;700&amp;family=Unbounded:wght@500;700;800&amp;display=swap');
+
+      .hud-eyebrow {
+        font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #ff8533;
+        letter-spacing: 2.6px;
+      }
+      .hud-title {
+        font-family: 'Unbounded', 'Bahnschrift', 'Avenir Next', 'Futura', sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #f6f6fb;
+        letter-spacing: -0.3px;
+      }
+      .hud-sub {
+        font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+        font-size: 12px;
+        fill: #8d8da4;
+      }
+      .step-pill {
+        font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #88889e;
+        letter-spacing: 1px;
+      }
+      .legend-txt {
+        font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+        font-size: 11px;
+        fill: #78788e;
+      }
+      .world-tag {
+        font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+        font-size: 12px;
+        font-weight: 600;
+        fill: #d4d4e4;
+      }
+      .world-tag-dim {
+        font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+        font-size: 11px;
+        fill: #727288;
+      }
+      .cube-num {
+        font-family: 'Unbounded', 'Bahnschrift', 'Avenir Next', 'Futura', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        fill: #fafaff;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .beam-solid {
+        stroke: #f2f2fa;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        filter: url(#glowW);
+      }
+      .beam-stitch {
+        stroke: #ff8533;
+        stroke-width: 2.2;
+        stroke-dasharray: 6 5;
+        stroke-linecap: round;
+        filter: url(#glowAmber);
+      }
+
+      /* === 1. ПРОЛЁТ И ЗУМ КАМЕРЫ (16s цикл) === */
+      .camera-rig {
+        animation: cameraMove 16s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      @keyframes cameraMove {
+        0%, 14%   { transform: translate(0px, 0px) scale(0.95); }
+        22%, 41%  { transform: translate(26px, 24px) scale(1.06); }
+        50%, 69%  { transform: translate(-4px, 4px) scale(1.07); }
+        76%, 94%  { transform: translate(-8px, -10px) scale(0.98); }
+        100%      { transform: translate(0px, 0px) scale(0.95); }
+      }
+
+      .scene-fade {
+        animation: sceneFade 16s linear infinite;
+      }
+      @keyframes sceneFade {
+        0%     { opacity: 0; }
+        3%     { opacity: 1; }
+        94%    { opacity: 1; }
+        97.5%  { opacity: 0; }
+        100%   { opacity: 0; }
+      }
+
+      /* === 2. ДВИЖЕНИЕ 5 МОНОЛИТОВ === */
+      .node-2 { animation: animN2 16s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+      @keyframes animN2 {
+        0%, 20%   { transform: translate(380px, 295px); }
+        25.5%     { transform: translate(310px, 260px); }
+        31%, 48%  { transform: translate(240px, 225px); }
+        60%, 77%  { transform: translate(380px, 295px); }
+        79.5%     { transform: translate(380px, 281px); }
+        82%, 100% { transform: translate(380px, 295px); }
+      }
+
+      .node-5 { animation: animN5 16s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+      @keyframes animN5 {
+        0%, 20%   { transform: translate(240px, 225px); }
+        25.5%     { transform: translate(310px, 198px); }
+        31%, 48%  { transform: translate(380px, 295px); }
+        60%, 79%  { transform: translate(520px, 365px); }
+        81.5%     { transform: translate(520px, 351px); }
+        84%, 97.5%{ transform: translate(520px, 365px); }
+        98.5%,100%{ transform: translate(240px, 225px); }
+      }
+
+      .node-1 { animation: animN1 16s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+      @keyframes animN1 {
+        0%, 20%   { transform: translate(660px, 435px); }
+        25.5%     { transform: translate(590px, 400px); }
+        31%, 48%  { transform: translate(520px, 365px); }
+        54%       { transform: translate(380px, 212px); }
+        60%, 75%  { transform: translate(240px, 225px); }
+        77.5%     { transform: translate(240px, 211px); }
+        80%, 97.5%{ transform: translate(240px, 225px); }
+        98.5%,100%{ transform: translate(660px, 435px); }
+      }
+
+      .node-8 { animation: animN8 16s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+      @keyframes animN8 {
+        0%, 20%   { transform: translate(520px, 365px); }
+        25.5%     { transform: translate(590px, 338px); }
+        31%, 54%  { transform: translate(660px, 435px); }
+        57%       { transform: translate(660px, 424px); }
+        60%, 81%  { transform: translate(660px, 435px); }
+        83.5%     { transform: translate(660px, 421px); }
+        86%, 97.5%{ transform: translate(660px, 435px); }
+        98.5%,100%{ transform: translate(520px, 365px); }
+      }
+
+      .node-9 { animation: animN9 16s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+      @keyframes animN9 {
+        0%, 83%   { transform: translate(800px, 505px); }
+        85.5%     { transform: translate(800px, 491px); }
+        88%, 100% { transform: translate(800px, 505px); }
+      }
+
+      /* === 3. ПЛАТФОРМЫ РАУНДОВ === */
+      .tray-r1 { animation: showR1 16s linear infinite; }
+      @keyframes showR1 { 0%, 15% { opacity: 0; } 18%, 42% { opacity: 1; } 45%, 100% { opacity: 0; } }
+
+      .tray-r2 { animation: showR2 16s linear infinite; }
+      @keyframes showR2 { 0%, 43% { opacity: 0; } 46%, 70% { opacity: 1; } 73%, 100% { opacity: 0; } }
+
+      .tray-r3 { animation: showR3 16s linear infinite; }
+      @keyframes showR3 { 0%, 71% { opacity: 0; } 74%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+      /* === 4. ЖИВОЙ HUD === */
+      .hud-0 { animation: h0 16s linear infinite; }
+      @keyframes h0 { 0%, 15% { opacity: 1; } 17%, 100% { opacity: 0; } }
+
+      .hud-1 { animation: h1 16s linear infinite; }
+      @keyframes h1 { 0%, 15% { opacity: 0; } 17%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
+
+      .hud-2 { animation: h2 16s linear infinite; }
+      @keyframes h2 { 0%, 43% { opacity: 0; } 45%, 71% { opacity: 1; } 73%, 100% { opacity: 0; } }
+
+      .hud-3 { animation: h3 16s linear infinite; }
+      @keyframes h3 { 0%, 71% { opacity: 0; } 73%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+      .prog-fill {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: progBar 16s linear infinite;
+      }
+      @keyframes progBar {
+        0%   { transform: scaleX(0.05); }
+        16%  { transform: scaleX(0.22); }
+        44%  { transform: scaleX(0.52); }
+        72%  { transform: scaleX(0.80); }
+        94%  { transform: scaleX(1.0); }
+        98%  { transform: scaleX(1.0); opacity: 0; }
+        100% { transform: scaleX(0.05); opacity: 1; }
+      }
+    </style>
+
+    <pattern id="isoGridAnim" width="60" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 60 15 L 30 30 L 0 15 Z" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="0.9" />
+    </pattern>
+
+    <radialGradient id="isoFadeAnim" cx="50%" cy="54%" r="54%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="58%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <mask id="isoMaskAnim">
+      <rect x="-120" y="-120" width="1320" height="880" fill="url(#isoFadeAnim)" />
+    </mask>
+
+    <radialGradient id="stageGlow" cx="50%" cy="55%" r="42%">
+      <stop offset="0%" stop-color="#ff6b2b" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="mTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3e3c4c" />
+      <stop offset="100%" stop-color="#252430" />
+    </linearGradient>
+    <linearGradient id="mLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b1a24" />
+      <stop offset="100%" stop-color="#101016" />
+    </linearGradient>
+    <linearGradient id="mRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14141b" />
+      <stop offset="100%" stop-color="#0b0b10" />
+    </linearGradient>
+
+    <linearGradient id="trayTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#211f2c" />
+      <stop offset="100%" stop-color="#14141c" />
+    </linearGradient>
+
+    <filter id="glowW" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glowAmber" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="640" rx="14" fill="#08080d" stroke="#242334" stroke-width="1" />
+  <rect width="1080" height="640" rx="14" fill="url(#stageGlow)" />
+
+  
+  <g class="scene-fade">
+    <g transform="translate(540, 340)">
+      <g class="camera-rig">
+        <g transform="translate(-540, -340)">
+          <rect x="-120" y="-120" width="1320" height="880" fill="url(#isoGridAnim)" mask="url(#isoMaskAnim)" />
+
+          <g fill="#ffffff">
+            <circle cx="136" cy="148" r="1.2" opacity="0.45" />
+            <circle cx="448" cy="112" r="1.1" opacity="0.5" />
+            <circle cx="720" cy="156" r="1.3" opacity="0.45" />
+            <circle cx="916" cy="242" r="1.1" opacity="0.4" />
+            <circle cx="152" cy="462" r="1.2" opacity="0.4" />
+            <circle cx="412" cy="524" r="1" opacity="0.45" />
+            <circle cx="932" cy="482" r="1.2" opacity="0.5" />
+          </g>
+
+          <line x1="168" y1="189" x2="872" y2="541" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="4 6" />
+
+          <g fill="#12121a" stroke="#2e2e3d" stroke-width="1">
+            <polygon points="240,201 288,225 240,249 192,225" />
+            <polygon points="380,271 428,295 380,319 332,295" />
+            <polygon points="520,341 568,365 520,389 472,365" />
+            <polygon points="660,411 708,435 660,459 612,435" />
+            <polygon points="800,481 848,505 800,529 752,505" />
+          </g>
+
+          
+          <g class="tray-r1">
+            <polygon points="116,227 376,357 376,367 116,237" fill="#14141d" stroke="#454558" stroke-width="0.9" />
+            <polygon points="376,357 504,293 504,303 376,367" fill="#0f0f16" stroke="#353545" stroke-width="0.9" />
+            <polygon points="244,163 504,293 376,357 116,227" fill="url(#trayTop)" stroke="#d2d2e2" stroke-width="1.2" fill-opacity="0.72" />
+            <text x="150" y="274" class="world-tag-dim">pair 1 · [2 → 5]</text>
+
+            <line x1="406" y1="308" x2="494" y2="352" class="beam-stitch" />
+
+            <polygon points="396,367 656,497 656,507 396,377" fill="#14141d" stroke="#454558" stroke-width="0.9" />
+            <polygon points="656,497 784,433 784,443 656,507" fill="#0f0f16" stroke="#353545" stroke-width="0.9" />
+            <polygon points="524,303 784,433 656,497 396,367" fill="url(#trayTop)" stroke="#d2d2e2" stroke-width="1.2" fill-opacity="0.72" />
+            <text x="430" y="414" class="world-tag-dim">pair 2 · [1 → 8]</text>
+
+            <line x1="686" y1="448" x2="774" y2="492" class="beam-stitch" />
+
+            <polygon points="676,507 796,567 796,577 676,517" fill="#121219" stroke="#343444" stroke-width="0.9" />
+            <polygon points="796,567 924,503 924,513 796,577" fill="#0e0e14" stroke="#2a2a38" stroke-width="0.9" />
+            <polygon points="804,443 924,503 796,567 676,507" fill="#14141c" stroke="#5a5a70" stroke-width="1" stroke-dasharray="4 3" fill-opacity="0.65" />
+            <text x="692" y="556" class="world-tag-dim">right = ∅</text>
+          </g>
+
+          
+          <g class="tray-r2">
+            <polygon points="116,227 656,497 656,508 116,238" fill="#151520" stroke="#4d4d64" stroke-width="0.9" />
+            <polygon points="656,497 784,433 784,444 656,508" fill="#101018" stroke="#3c3c4e" stroke-width="0.9" />
+            <polygon points="244,163 784,433 656,497 116,227" fill="url(#trayTop)" stroke="#e4e4f2" stroke-width="1.35" fill-opacity="0.76" />
+            <text x="278" y="346" class="world-tag-dim">merged block (size 4) · [1 → 2 → 5 → 8]</text>
+
+            <line x1="686" y1="448" x2="774" y2="492" class="beam-stitch" />
+
+            <polygon points="676,507 796,567 796,577 676,517" fill="#121219" stroke="#343444" stroke-width="0.9" />
+            <polygon points="796,567 924,503 924,513 796,577" fill="#0e0e14" stroke="#2a2a38" stroke-width="0.9" />
+            <polygon points="804,443 924,503 796,567 676,507" fill="#14141c" stroke="#5a5a70" stroke-width="1" stroke-dasharray="4 3" fill-opacity="0.65" />
+            <text x="692" y="556" class="world-tag-dim">tail · [9]</text>
+          </g>
+
+          
+          <g class="tray-r3">
+            <polygon points="116,227 796,567 796,579 116,239" fill="#161622" stroke="#686882" stroke-width="1" />
+            <polygon points="796,567 924,503 924,515 796,579" fill="#11111a" stroke="#505068" stroke-width="1" />
+            <polygon points="244,163 924,503 796,567 116,227" fill="url(#trayTop)" stroke="#ffffff" stroke-width="1.5" fill-opacity="0.82" />
+            <line x1="266" y1="238" x2="354" y2="282" class="beam-solid" />
+            <line x1="406" y1="308" x2="494" y2="352" class="beam-solid" />
+            <line x1="546" y1="378" x2="634" y2="422" class="beam-solid" />
+            <line x1="686" y1="448" x2="774" y2="492" class="beam-solid" />
+            <text x="364" y="400" class="world-tag">sorted chain · 1 → 2 → 5 → 8 → 9 → ∅</text>
+          </g>
+
+          <g class="tray-r1">
+            <line x1="266" y1="238" x2="354" y2="282" class="beam-solid" />
+            <line x1="546" y1="378" x2="634" y2="422" class="beam-solid" />
+          </g>
+          <g class="tray-r2">
+            <line x1="266" y1="238" x2="354" y2="282" class="beam-solid" />
+            <line x1="406" y1="308" x2="494" y2="352" class="beam-solid" />
+            <line x1="546" y1="378" x2="634" y2="422" class="beam-solid" />
+          </g>
+
+          <g>
+            <line x1="168" y1="189" x2="202" y2="206" stroke="#ff8533" stroke-width="1.8" filter="url(#glowAmber)" />
+            <circle cx="168" cy="189" r="3" fill="#ff8533" filter="url(#glowAmber)" />
+            <text x="156" y="185" text-anchor="end" class="world-tag">first</text>
+
+            <line x1="846" y1="528" x2="884" y2="547" stroke="#6e6e82" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text x="894" y="553" class="world-tag-dim">nullptr</text>
+          </g>
+
+          
+          <g class="node-2">
+            <polygon points="0,-18 46,5 0,28 -46,5" fill="#000000" fill-opacity="0.55" />
+            <polygon points="-40,-36 0,-16 0,20 -40,0" fill="url(#mLeft)" stroke="#58586c" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="40,-36 0,-16 0,20 40,0" fill="url(#mRight)" stroke="#444456" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="0,-56 40,-36 0,-16 -40,-36" fill="url(#mTop)" stroke="#dcdce8" stroke-width="1.25" stroke-linejoin="round" />
+            <line x1="0" y1="-16" x2="0" y2="20" stroke="#8c8ca2" stroke-width="1.1" />
+            <text transform="translate(0, -36) matrix(0.84, 0.42, -0.84, 0.42, 0, 0)" class="cube-num">2</text>
+          </g>
+
+          <g class="node-5">
+            <polygon points="0,-18 46,5 0,28 -46,5" fill="#000000" fill-opacity="0.58" />
+            <polygon points="-40,-52 0,-32 0,20 -40,0" fill="url(#mLeft)" stroke="#5c5c72" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="40,-52 0,-32 0,20 40,0" fill="url(#mRight)" stroke="#47475a" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="0,-72 40,-52 0,-32 -40,-52" fill="url(#mTop)" stroke="#e4e4f0" stroke-width="1.25" stroke-linejoin="round" />
+            <line x1="0" y1="-32" x2="0" y2="20" stroke="#9292aa" stroke-width="1.1" />
+            <text transform="translate(0, -52) matrix(0.84, 0.42, -0.84, 0.42, 0, 0)" class="cube-num">5</text>
+          </g>
+
+          <g class="node-1">
+            <polygon points="0,-18 46,5 0,28 -46,5" fill="#000000" fill-opacity="0.55" />
+            <polygon points="-40,-26 0,-6 0,20 -40,0" fill="url(#mLeft)" stroke="#62627a" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="40,-26 0,-6 0,20 40,0" fill="url(#mRight)" stroke="#4a4a5e" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="0,-46 40,-26 0,-6 -40,-26" fill="url(#mTop)" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="0" y1="-6" x2="0" y2="20" stroke="#a6a6be" stroke-width="1.15" />
+            <circle cx="0" cy="-40" r="2.6" fill="#ff8533" filter="url(#glowAmber)" />
+            <text transform="translate(0, -25) matrix(0.84, 0.42, -0.84, 0.42, 0, 0)" class="cube-num">1</text>
+          </g>
+
+          <g class="node-8">
+            <polygon points="0,-18 46,5 0,28 -46,5" fill="#000000" fill-opacity="0.6" />
+            <polygon points="-40,-68 0,-48 0,20 -40,0" fill="url(#mLeft)" stroke="#5c5c72" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="40,-68 0,-48 0,20 40,0" fill="url(#mRight)" stroke="#47475a" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="0,-88 40,-68 0,-48 -40,-68" fill="url(#mTop)" stroke="#e4e4f0" stroke-width="1.25" stroke-linejoin="round" />
+            <line x1="0" y1="-48" x2="0" y2="20" stroke="#9292aa" stroke-width="1.1" />
+            <text transform="translate(0, -68) matrix(0.84, 0.42, -0.84, 0.42, 0, 0)" class="cube-num">8</text>
+          </g>
+
+          <g class="node-9">
+            <polygon points="0,-18 46,5 0,28 -46,5" fill="#000000" fill-opacity="0.62" />
+            <polygon points="-40,-78 0,-58 0,20 -40,0" fill="url(#mLeft)" stroke="#62627a" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="40,-78 0,-58 0,20 40,0" fill="url(#mRight)" stroke="#4a4a5e" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="0,-98 40,-78 0,-58 -40,-78" fill="url(#mTop)" stroke="#ececf6" stroke-width="1.3" stroke-linejoin="round" />
+            <line x1="0" y1="-58" x2="0" y2="20" stroke="#9e9eb8" stroke-width="1.1" />
+            <text transform="translate(0, -78) matrix(0.84, 0.42, -0.84, 0.42, 0, 0)" class="cube-num">9</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <rect x="1" y="1" width="1078" height="108" rx="14" fill="#08080d" fill-opacity="0.76" />
+
+  <g class="hud-0">
+    <text x="36" y="34" class="hud-eyebrow">STAGE 0 / INIT · length = 5</text>
+    <text x="36" y="64" class="hud-title">Исходный односвязный список</text>
+    <text x="36" y="88" class="hud-sub">[5 → 2 → 8 → 1 → 9 → nullptr] · считаем длину за один проход O(n)</text>
+  </g>
+
+  <g class="hud-1">
+    <text x="36" y="34" class="hud-eyebrow">ROUND 1 / step = 1</text>
+    <text x="36" y="64" class="hud-title">Сливаем одиночные элементы парами</text>
+    <text x="36" y="88" class="hud-sub">merge([5],[2]) → [2→5] · merge([8],[1]) → [1→8] · prev_tail сшивает хвост [9]</text>
+  </g>
+
+  <g class="hud-2">
+    <text x="36" y="34" class="hud-eyebrow">ROUND 2 / step = 2</text>
+    <text x="36" y="64" class="hud-title">Сливаем отсортированные пары</text>
+    <text x="36" y="88" class="hud-sub">merge([2→5], [1→8]) → [1→2→5→8] · first обновляется на [1]</text>
+  </g>
+
+  <g class="hud-3">
+    <text x="36" y="34" class="hud-eyebrow">ROUND 3 / step = 4 → DONE</text>
+    <text x="36" y="64" class="hud-title">Финальное слияние и выход</text>
+    <text x="36" y="88" class="hud-sub">merge([1→2→5→8], [9]) → [1→2→5→8→9] · step = 8 ≥ 5 · O(1) доп. памяти</text>
+  </g>
+
+  <g transform="translate(796, 28)">
+    <text x="0" y="10" class="step-pill">INIT</text>
+    <text x="66" y="10" class="step-pill">S=1</text>
+    <text x="132" y="10" class="step-pill">S=2</text>
+    <text x="198" y="10" class="step-pill">S=4</text>
+    <rect x="0" y="22" width="244" height="4" rx="2" fill="#1e1e28" />
+    <rect x="0" y="22" width="244" height="4" rx="2" fill="#ff7b29" class="prog-fill" filter="url(#glowAmber)" />
+  </g>
+
+  <g transform="translate(36, 610)">
+    <line x1="0" y1="-4" x2="26" y2="-4" stroke="#f0f0f8" stroke-width="2" />
+    <text x="34" y="0" class="legend-txt">next (внутри блока)</text>
+
+    <line x1="216" y1="-4" x2="242" y2="-4" stroke="#ff8533" stroke-width="2" stroke-dasharray="5 4" />
+    <text x="250" y="0" class="legend-txt">prev_tail-&gt;next (сшивка блоков)</text>
+
+    <circle cx="526" cy="-4" r="3" fill="#ff8533" />
+    <text x="537" y="0" class="legend-txt">указатель first / минимум</text>
+  </g>
+</svg>
